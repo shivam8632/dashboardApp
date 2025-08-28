@@ -61,7 +61,7 @@ export default function Reports() {
     document.documentElement.classList.contains("dark") ? "dark" : "light"
   );
 
-  const [chartColors, setChartColors] = useState({
+  const [chartColors] = useState({
     text: "#111827",
     grid: "#e5e7eb",
     fontSize: 14,
@@ -175,8 +175,6 @@ export default function Reports() {
   return (
     <div className="bg-secondary shadow rounded p-4">
       <h2 className="text-xl md:text-2xl font-semibold mb-4">Reports</h2>
-
-      {/* Calendar Icon Theme */}
       <style jsx global>{`
         input[type="date"]::-webkit-calendar-picker-indicator {
           filter: invert(20%) sepia(100%) saturate(500%) hue-rotate(220deg);
@@ -187,7 +185,6 @@ export default function Reports() {
         }
       `}</style>
 
-      {/* Timeframe Dropdown + Date Pickers */}
       <div className="flex flex-col md:flex-row md:items-center md:space-x-4 mb-4">
         <div className="flex flex-col">
           <label className="text-sm mr-2">Timeframe:</label>
@@ -220,12 +217,10 @@ export default function Reports() {
         </div>
       </div>
 
-      {/* Metrics */}
       <div className="mb-4 p-3 rounded bg-primary text-white font-medium">
         Total Sales: {totalSales}
       </div>
 
-      {/* Charts Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-3 border border-base rounded bg-base">
           <h3 className="font-semibold mb-2">Sales Trend</h3>
